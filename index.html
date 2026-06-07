@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07091b" />
+    <title>NEON RIFT / 霓虹裂隙</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <div class="rift-bg" aria-hidden="true"></div>
+
+      <section id="loading-screen" class="screen screen--active loading-screen" data-screen="loading">
+        <div class="brand-lockup">
+          <span class="eyebrow">SYSTEM LINK / 系统连接</span>
+          <h1>NEON <i>RIFT</i></h1>
+          <p>Stabilizing the fracture field...</p>
+          <div class="loading-track"><span></span></div>
+        </div>
+      </section>
+
+      <section id="menu-screen" class="screen menu-screen" data-screen="menu">
+        <header class="topbar">
+          <div class="logo">NEON <b>RIFT</b></div>
+          <div class="topbar-actions">
+            <span id="menu-progress">1/5 LEVELS</span>
+            <span id="menu-stars">0/15 STARS</span>
+            <button class="icon-button" data-action="toggle-audio" aria-label="切换音效">♪</button>
+          </div>
+        </header>
+        <div class="menu-hero">
+          <div class="hero-copy">
+            <span class="eyebrow">ORIGINAL PHYSICS ARCADE</span>
+            <h2>BREAK THE<br /><strong>RIFT.</strong></h2>
+            <p>拉紧能量弦，击碎裂隙堡垒。三种生命体，三种改变轨迹的能力。</p>
+            <div class="hero-actions">
+              <button class="neon-button neon-button--primary" data-action="play">PLAY / 开始</button>
+              <button class="neon-button" data-action="levels">LEVELS / 关卡</button>
+            </div>
+          </div>
+          <div class="hero-creatures" aria-label="Volt, Nyx and Zip">
+            <canvas id="hero-canvas" width="680" height="430"></canvas>
+          </div>
+        </div>
+        <div id="character-strip" class="character-strip"></div>
+      </section>
+
+      <section id="levels-screen" class="screen levels-screen" data-screen="levels">
+        <header class="topbar">
+          <button class="text-button" data-action="back-menu">← MAIN MENU</button>
+          <div class="logo">NEON <b>RIFT</b></div>
+          <div class="topbar-actions">
+            <span id="level-progress">1/5 LEVELS</span>
+            <span id="level-stars">0/15 STARS</span>
+          </div>
+        </header>
+        <div class="screen-heading">
+          <span class="eyebrow">RIFT COORDINATES / 裂隙坐标</span>
+          <h2>SELECT STAGE</h2>
+        </div>
+        <div id="level-grid" class="level-grid"></div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" data-screen="game">
+        <canvas id="game-canvas" width="1280" height="720" aria-label="霓虹裂隙游戏区域"></canvas>
+        <div class="game-hud">
+          <div class="hud-left">
+            <button class="icon-button" data-action="pause" aria-label="暂停游戏">Ⅱ</button>
+            <div>
+              <span id="hud-level">01: GLASS AWAKENING / 玻璃觉醒</span>
+              <small id="hud-enemies">ENEMIES 1/1</small>
+            </div>
+          </div>
+          <div id="hud-score" class="hud-score">000,000</div>
+          <div class="hud-right">
+            <span id="hud-combo" class="combo-pill">x1 COMBO</span>
+            <button class="icon-button" data-action="restart" aria-label="重新开始">↻</button>
+          </div>
+        </div>
+        <div class="game-bottom">
+          <div id="shot-queue" class="shot-queue"></div>
+          <button id="skill-button" class="skill-button" data-action="skill">
+            <span>ABILITY</span><strong>IMPACT DASH / 冲刺重击</strong>
+          </button>
+          <div class="aim-hint">DRAG · AIM · RELEASE</div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen overlay-screen" data-screen="pause">
+        <div class="modal pause-modal">
+          <div class="modal-heading">
+            <span class="logo">NEON <b>RIFT</b></span>
+            <h2>PAUSED / 已暂停</h2>
+            <small id="pause-level">LEVEL 01 · GLASS AWAKENING</small>
+          </div>
+          <div class="pause-grid">
+            <nav class="pause-nav">
+              <button class="neon-button neon-button--primary" data-action="resume">RESUME / 继续</button>
+              <button class="neon-button" data-action="restart">RESTART / 重新开始</button>
+              <button class="neon-button" data-action="pause-levels">LEVEL SELECT / 关卡选择</button>
+              <button class="neon-button neon-button--danger" data-action="quit">QUIT TO MENU / 返回主菜单</button>
+            </nav>
+            <div class="settings-panel">
+              <h3>AUDIO / 音频</h3>
+              <label>Music <output id="music-output">35%</output><input id="music-volume" type="range" min="0" max="100" value="35" /></label>
+              <label>SFX <output id="sfx-output">80%</output><input id="sfx-volume" type="range" min="0" max="100" value="80" /></label>
+              <h3>GAMEPLAY / 游戏设置</h3>
+              <label class="toggle-row">Reduce Motion <input id="reduce-motion" type="checkbox" /></label>
+              <div class="shake-control"><span>Camera Shake</span><button data-shake="low">LOW</button><button class="active" data-shake="med">MED</button><button data-shake="high">HIGH</button></div>
+            </div>
+          </div>
+          <small class="modal-footer">MOUSE & TOUCH CONTROLS ENABLED</small>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen overlay-screen" data-screen="result">
+        <div class="modal result-modal">
+          <span id="result-kicker" class="eyebrow">RIFT STABILIZED</span>
+          <h2 id="result-title">VICTORY / 胜利</h2>
+          <p id="result-level">01: Glass Awakening / 玻璃觉醒</p>
+          <div id="result-stars" class="result-stars">★★★</div>
+          <strong id="result-score" class="result-score">10,000</strong>
+          <div id="result-breakdown" class="result-breakdown"></div>
+          <p id="result-tip" class="result-tip"></p>
+          <div class="result-actions">
+            <button class="neon-button" data-action="result-menu">MENU / 主菜单</button>
+            <button class="neon-button" data-action="result-levels">LEVELS / 关卡</button>
+            <button class="neon-button neon-button--primary" data-action="result-primary">NEXT / 下一关</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="rotate-screen" class="rotate-screen">
+        <div class="rotate-icon">↻</div>
+        <h2>ROTATE DEVICE</h2>
+        <p>请旋转至横屏以稳定裂隙。</p>
+      </section>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
